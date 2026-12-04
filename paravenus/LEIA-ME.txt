@@ -1,0 +1,21 @@
+ParaVênus: site + login + perfil + vagas + jogo
+
+INSTALAR
+1. Copie esta pasta para C:\xampp\htdocs\paravenus (Apache e MySQL ligados). Sobrescreva os arquivos antigos.
+2. Abra http://localhost/paravenus/login.php (não abra o arquivo com duplo clique).
+3. Banco: o site ajusta as tabelas sozinho no primeiro acesso (inc/esquema.php). Se preferir fazer à mão:
+   - banco que você já usa:  db/migracao_v2.sql   (phpMyAdmin > db_paravenus > SQL)
+   - banco novo e vazio:     db/db_paravenus_completo.sql   (phpMyAdmin > Importar)
+4. Dados de acesso ao banco: inc/conexao.php (padrão XAMPP: root, sem senha).
+
+O QUE TEM
+- login.php        entrar / criar conta (área, especialidade, momento de carreira, objetivo, cidade, LinkedIn, sobre, foto)
+- perfil.php       ver e editar o perfil
+- vagas.php        vagas abertas de cada empresa (local, modalidade, nível, salário, data de publicação) com filtros
+- empresa.php      mostra as vagas daquela empresa, lidas do banco
+- avaliar.php      grava o relato em tb_avaliacao
+- jogo/            jogo ParaVênus (botão "Treine no jogo ParaVênus"); sem o ícone de perfil
+- Todas as páginas e o jogo exigem login: 1ª linha  <?php require __DIR__.'/inc/protege.php'; ?>
+
+Pasta uploads/fotos: precisa de permissão de escrita (no XAMPP já tem). Lá só entram imagens; scripts são bloqueados.
+Adicionar uma vaga: phpMyAdmin > tb_vaga > Inserir (status_vaga = aberta). Ela aparece em vagas.php e na página da empresa.

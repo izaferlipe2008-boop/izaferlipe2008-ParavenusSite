@@ -1,0 +1,47 @@
+/* ParaVênus: página de login. Usa as variáveis e fontes de style.css */
+.pg-login{background:var(--roxo)}
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:56px;
+  max-width:1120px;margin:0 auto;padding:40px 20px}
+
+/* lado da marca */
+.marca{color:#fff}
+.logo-fixo{font:800 1.6rem "Bricolage Grotesque",sans-serif;margin-bottom:40px}
+.logo-fixo b{color:var(--lar)}
+.marca h1{color:#fff;max-width:18ch}
+.marca p{color:#e9defa;font-size:1.1rem;max-width:44ch}
+
+/* cartão */
+.cartao{background:#fff;border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.cartao h2{margin:20px 0 0}
+
+.abas-login{display:grid;grid-template-columns:1fr 1fr;background:var(--bege);border-radius:10px;padding:4px;gap:4px}
+.abas-login button{font:700 1rem Figtree,sans-serif;color:var(--mudo);background:transparent;border:0;
+  padding:10px;border-radius:8px;cursor:pointer}
+.abas-login button[aria-selected=true]{background:var(--roxo);color:#fff}
+.abas-login button:not([aria-selected=true]):hover{background:var(--bege2);color:var(--tinta)}
+
+.campo-senha{position:relative}
+.campo-senha input{padding-right:84px}
+.ver-senha{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;
+  color:var(--link);font:700 .9rem Figtree,sans-serif;padding:8px;cursor:pointer;border-radius:6px}
+.ver-senha:hover{background:var(--bege)}
+
+.erro{background:#fdeceb;color:#8a1c14;border-radius:8px;padding:10px 12px;margin:16px 0 0;font-weight:600;font-size:.95rem}
+.enviar{width:100%;margin-top:20px;padding:12px 18px}
+.enviar[disabled]{opacity:.65;cursor:progress}
+input[aria-invalid=true]{border-color:#b3261e}
+
+@media(max-width:800px){
+  .login{grid-template-columns:1fr;gap:28px;padding:28px 16px;align-items:start}
+  .logo-fixo{margin-bottom:20px}
+  .marca p{display:none}
+}
+
+/* cadastro com perfil profissional */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.perfil-campos{margin-top:22px}
+.perfil-campos legend{width:100%;font:800 1.05rem "Bricolage Grotesque",sans-serif;color:var(--roxo);padding:0 0 8px;margin-bottom:6px;border-bottom:1px solid var(--bege2)}
+.opc{font-weight:500;color:var(--mudo);font-size:.85rem}
+textarea{resize:vertical;min-height:84px}
+input[type=file]{padding:8px;background:var(--bege)}
+@media(max-width:560px){.duas{grid-template-columns:1fr}}
